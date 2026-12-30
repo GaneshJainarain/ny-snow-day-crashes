@@ -1,0 +1,4 @@
+data/raw/
+data/lake/
+.DS_Store
+__pycache__/
