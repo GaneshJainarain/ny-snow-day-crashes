@@ -1,5 +1,7 @@
 # Snow Days: how snowfall changes crashes on New York roads
 
+[![Test dashboard](https://github.com/GaneshJainarain/ny-snow-day-crashes/actions/workflows/test.yml/badge.svg)](https://github.com/GaneshJainarain/ny-snow-day-crashes/actions/workflows/test.yml)
+
 **Crashes peak on ordinary snow days, not in the biggest storms.** This project matches 1,525,123 New York crash reports (2021 to 2024) to daily snowfall, models the effect, and presents it in an interactive dashboard. It is written in Python and SQL.
 
 [![Walkthrough of the dashboard](docs/walkthrough.gif)](docs/walkthrough.mp4)
@@ -152,6 +154,7 @@ flowchart LR
 | `queries.sql` | Seven SQL queries, from a simple `GROUP BY` to window functions |
 | `lake.py` | Builds a partitioned Parquet data lake and runs the queries with DuckDB |
 | `test_app.py` | Runs every storm and county through the dashboard and fails on any error |
+| `.github/workflows/test.yml` | Runs that test on GitHub after every push |
 
 **Snowfall alignment.** Most gauges are read in the morning, so a reading covers parts of two days. Each one is split between those days by the hours it covers, then averaged across the county's gauges. Using only midnight-to-midnight stations gives a similar curve, with +87% at 3 to 6 inches.
 
